@@ -1,0 +1,836 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samambaia | Aplicacao</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <svg class="visually-hidden" aria-hidden="true" focusable="false">
+    <symbol id="icon-expense" viewBox="0 0 24 24">
+      <path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M7 9h10M7 12h7M7 15h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-income" viewBox="0 0 24 24">
+      <path d="M12 3v18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="m6 9 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-stock" viewBox="0 0 24 24">
+      <path d="M4 8h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M8 8V5h8v3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M9 12h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-purchase" viewBox="0 0 24 24">
+      <circle cx="9" cy="19" r="1.5" fill="currentColor"/>
+      <circle cx="17" cy="19" r="1.5" fill="currentColor"/>
+      <path d="M4 5h2l2 10h10l2-7H8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-report" viewBox="0 0 24 24">
+      <path d="M5 4h14v16H5z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M8 15h2M12 12h2M16 9h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <path d="M12 4 21 20H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M12 9v4M12 16h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24">
+      <path d="M4 6h16v10H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M8 10h8M8 13h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M9.8 9.5a2.4 2.4 0 1 1 3.7 2c-.9.6-1.5 1.1-1.5 2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M12 16.8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-partner" viewBox="0 0 24 24">
+      <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="16" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M3.5 19a4.5 4.5 0 0 1 9 0M12.5 19a3.5 3.5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell" id="app-shell">
+    <button class="mobile-overlay" type="button" data-action="close-menu" aria-label="Fechar menu"></button>
+
+    <aside class="sidebar" aria-label="Navegacao principal">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">SF</div>
+        <div>
+          <h1>Samambaia</h1>
+          <p>Painel da Fazenda</p>
+        </div>
+      </div>
+
+      <nav class="menu" id="menu-nav">
+        <button class="nav-btn active" type="button" data-view="dashboard">
+          <span class="left"><svg class="icon"><use href="#icon-report"></use></svg>Dashboard</span>
+        </button>
+        <button class="nav-btn" type="button" data-view="entries">
+          <span class="left"><svg class="icon"><use href="#icon-expense"></use></svg>Lancamentos</span>
+        </button>
+        <button class="nav-btn" type="button" data-view="purchases">
+          <span class="left"><svg class="icon"><use href="#icon-purchase"></use></svg>Compras</span>
+        </button>
+        <button class="nav-btn" type="button" data-view="stock">
+          <span class="left"><svg class="icon"><use href="#icon-stock"></use></svg>Estoque</span>
+        </button>
+        <button class="nav-btn" type="button" data-view="notifications">
+          <span class="left"><svg class="icon"><use href="#icon-alert"></use></svg>Alertas</span>
+          <span class="nav-pill" id="nav-notification-pill">0</span>
+        </button>
+        <button class="nav-btn" type="button" data-view="partners">
+          <span class="left"><svg class="icon"><use href="#icon-partner"></use></svg>Socios</span>
+        </button>
+        <button class="nav-btn" type="button" data-view="assistant">
+          <span class="left"><svg class="icon"><use href="#icon-chat"></use></svg>Auxiliar</span>
+        </button>
+        <button class="nav-btn" type="button" data-view="reports">
+          <span class="left"><svg class="icon"><use href="#icon-income"></use></svg>Relatorios</span>
+        </button>
+        <button class="nav-btn" type="button" data-view="settings">
+          <span class="left"><svg class="icon"><use href="#icon-stock"></use></svg>Configuracoes</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user">
+          <strong id="user-name">Usuario</strong>
+          <div id="user-email">email@local</div>
+        </div>
+        <button class="btn btn-ghost" id="open-tutorial-btn" type="button" data-action="open-tutorial">
+          <svg class="icon"><use href="#icon-help"></use></svg> Tutorial rapido
+        </button>
+        <button class="btn btn-secondary" id="logout-btn" type="button">Sair</button>
+      </div>
+    </aside>
+
+    <div>
+      <header class="topbar" aria-label="Acoes rapidas">
+        <div class="topbar-row">
+          <button class="icon-btn" type="button" data-action="toggle-menu" aria-label="Abrir menu">
+            <svg class="icon"><use href="#icon-menu"></use></svg>
+          </button>
+          <strong id="mobile-view-title">Dashboard</strong>
+          <button class="icon-btn" type="button" data-action="open-view" data-view="notifications" aria-label="Abrir alertas">
+            <svg class="icon"><use href="#icon-alert"></use></svg>
+          </button>
+        </div>
+        <div class="topbar-row">
+          <div class="topbar-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-action="quick-entry" data-type="expense">+ Despesa</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-action="quick-entry" data-type="income">+ Receita</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="mobile-logout-btn" type="button">Sair</button>
+        </div>
+      </header>
+
+      <main class="main" id="main-content">
+        <section class="view active" id="view-dashboard" data-view="dashboard">
+          <div class="view-header">
+            <div class="title-wrap">
+              <h2>Visao geral</h2>
+              <p>KPIs do mes e do periodo escolhido.</p>
+            </div>
+            <div class="filters" aria-label="Filtros do dashboard">
+              <div class="field">
+                <label for="dashboard-from">De</label>
+                <input id="dashboard-from" type="date">
+              </div>
+              <div class="field">
+                <label for="dashboard-to">Ate</label>
+                <input id="dashboard-to" type="date">
+              </div>
+              <div class="field">
+                <label for="dashboard-month-range">Grafico</label>
+                <select id="dashboard-month-range">
+                  <option value="6">Ultimos 6 meses</option>
+                  <option value="12">Ultimos 12 meses</option>
+                </select>
+              </div>
+              <button class="btn btn-secondary" type="button" id="dashboard-apply">Aplicar</button>
+            </div>
+          </div>
+
+          <div class="quick-actions" aria-label="Acoes rapidas">
+            <button class="btn btn-primary" type="button" data-action="quick-entry" data-type="expense">+ Nova despesa</button>
+            <button class="btn btn-secondary" type="button" data-action="quick-entry" data-type="income">+ Nova receita</button>
+            <button class="btn btn-ghost" type="button" data-action="open-view" data-view="reports">Ver relatorios</button>
+            <button class="btn btn-ghost" type="button" data-action="open-tutorial">Como usar</button>
+          </div>
+
+          <article class="panel scenario-panel" aria-live="polite">
+            <h3>Resumo simples</h3>
+            <div class="scenario-simple">
+              <article class="scenario-kpi">
+                <span>Situacao atual</span>
+                <strong id="scenario-status-text">Sem dados</strong>
+              </article>
+              <article class="scenario-kpi">
+                <span>Resultado do periodo</span>
+                <strong id="scenario-result-text">R$ 0,00</strong>
+              </article>
+              <article class="scenario-kpi">
+                <span>Acao sugerida</span>
+                <strong id="scenario-action-text">Cadastre os lancamentos para gerar resumo.</strong>
+              </article>
+            </div>
+            <div id="scenario-steps" class="list"></div>
+          </article>
+
+          <div class="cards" aria-label="Indicadores chave">
+            <article class="card">
+              <span class="label">Total de despesas</span>
+              <strong class="value" id="kpi-expense">R$ 0,00</strong>
+              <span class="meta" id="kpi-expense-meta"></span>
+            </article>
+            <article class="card">
+              <span class="label">Total de receitas</span>
+              <strong class="value" id="kpi-income">R$ 0,00</strong>
+              <span class="meta" id="kpi-income-meta"></span>
+            </article>
+            <article class="card">
+              <span class="label">Lucro</span>
+              <strong class="value" id="kpi-profit">R$ 0,00</strong>
+              <span class="meta" id="kpi-profit-meta"></span>
+            </article>
+            <article class="card">
+              <span class="label">Margem</span>
+              <strong class="value" id="kpi-margin">0%</strong>
+              <span class="meta" id="kpi-margin-meta"></span>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <h3>Lucro por mes</h3>
+              <canvas class="chart" id="profit-chart" aria-label="Grafico de lucro por mes" role="img"></canvas>
+            </article>
+            <article class="panel">
+              <h3>Despesas por categoria</h3>
+              <canvas class="chart" id="expense-category-chart" aria-label="Grafico de despesas por categoria" role="img"></canvas>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <h3>Top 3 categorias com maior gasto</h3>
+              <div id="top-expense-categories" class="list"></div>
+            </article>
+            <article class="panel">
+              <h3>Top 3 fontes com maior lucro</h3>
+              <div id="top-profit-sources" class="list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-entries" data-view="entries">
+          <div class="view-header">
+            <div class="title-wrap">
+              <h2>Lancamentos</h2>
+              <p>CRUD completo com filtros, busca, tags e ordenacao.</p>
+            </div>
+            <div class="filters" aria-label="Filtros de lancamentos">
+              <div class="field">
+                <label for="entries-from">De</label>
+                <input id="entries-from" type="date">
+              </div>
+              <div class="field">
+                <label for="entries-to">Ate</label>
+                <input id="entries-to" type="date">
+              </div>
+              <div class="field">
+                <label for="entries-type">Tipo</label>
+                <select id="entries-type">
+                  <option value="all">Todos</option>
+                  <option value="expense">Despesa</option>
+                  <option value="income">Receita</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="entries-category">Categoria</label>
+                <input id="entries-category" type="text" placeholder="Ex.: Racao">
+              </div>
+              <div class="field">
+                <label for="entries-tags">Tags</label>
+                <input id="entries-tags" type="text" placeholder="gado, milho">
+              </div>
+              <div class="field">
+                <label for="entries-search">Texto</label>
+                <input id="entries-search" type="text" placeholder="Origem ou observacao">
+              </div>
+              <button class="btn btn-secondary" type="button" id="entries-clear-filters">Limpar</button>
+              <button class="btn btn-primary" type="button" data-action="quick-entry" data-type="expense">+ Despesa</button>
+              <button class="btn btn-secondary" type="button" data-action="quick-entry" data-type="income">+ Receita</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table" aria-label="Tabela de lancamentos">
+              <thead>
+                <tr>
+                  <th><button class="sort-btn" type="button" data-sort-key="date">Data</button></th>
+                  <th>Tipo</th>
+                  <th><button class="sort-btn" type="button" data-sort-key="value">Valor</button></th>
+                  <th>Categoria</th>
+                  <th>Centro / Origem</th>
+                  <th>Pagamento</th>
+                  <th>Recorrente</th>
+                  <th>Tags</th>
+                  <th>Acoes</th>
+                </tr>
+              </thead>
+              <tbody id="entries-body"></tbody>
+            </table>
+          </div>
+          <div id="entries-empty" class="state-empty hidden">Sem lancamentos ainda. Clique em + Despesa ou + Receita para comecar.</div>
+
+          <div class="panel">
+            <h3>De onde esta saindo mais gasto</h3>
+            <div id="spending-ranking" class="list"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-purchases" data-view="purchases">
+          <div class="view-header">
+            <div class="title-wrap">
+              <h2>Compras</h2>
+              <p>Lista de compras com opcao de gerar despesa automatica.</p>
+            </div>
+            <div class="filters">
+              <div class="field">
+                <label for="purchases-status-filter">Status</label>
+                <select id="purchases-status-filter">
+                  <option value="all">Todos</option>
+                  <option value="pending">Pendente</option>
+                  <option value="bought">Comprado</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="purchases-search">Busca</label>
+                <input id="purchases-search" type="text" placeholder="Item, fornecedor ou categoria">
+              </div>
+              <button class="btn btn-primary" type="button" id="add-purchase-btn">+ Nova compra</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table" aria-label="Tabela de compras">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Quantidade</th>
+                  <th>Categoria</th>
+                  <th>Prioridade</th>
+                  <th>Custo estimado</th>
+                  <th>Fornecedor</th>
+                  <th>Data desejada</th>
+                  <th>Status</th>
+                  <th>Acoes</th>
+                </tr>
+              </thead>
+              <tbody id="purchases-body"></tbody>
+            </table>
+          </div>
+          <div id="purchases-empty" class="state-empty hidden">Sem itens na lista de compras.</div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <h3>Sugestoes inteligentes</h3>
+              <div id="purchase-suggestions" class="list"></div>
+            </article>
+            <article class="panel">
+              <h3>Resumo rapido</h3>
+              <div id="purchases-summary" class="list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-stock" data-view="stock">
+          <div class="view-header">
+            <div class="title-wrap">
+              <h2>Estoque</h2>
+              <p>Cadastro simples e alertas de minimo.</p>
+            </div>
+            <div class="filters">
+              <div class="field">
+                <label for="stock-search">Busca</label>
+                <input id="stock-search" type="text" placeholder="Nome ou localizacao">
+              </div>
+              <button class="btn btn-primary" type="button" id="add-stock-btn">+ Novo item</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table" aria-label="Tabela de estoque">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Qtd atual</th>
+                  <th>Unidade</th>
+                  <th>Minimo</th>
+                  <th>Custo medio</th>
+                  <th>Localizacao</th>
+                  <th>Status</th>
+                  <th>Acoes</th>
+                </tr>
+              </thead>
+              <tbody id="stock-body"></tbody>
+            </table>
+          </div>
+          <div id="stock-empty" class="state-empty hidden">Sem itens no estoque cadastrados.</div>
+        </section>
+
+        <section class="view" id="view-notifications" data-view="notifications">
+          <div class="view-header">
+            <div class="title-wrap">
+              <h2>Notificacoes</h2>
+              <p>Tudo sobre tudo: estoque, recorrencias, desvios, pendencias e lembretes da roca.</p>
+            </div>
+            <div class="filters">
+              <button class="btn btn-secondary" type="button" id="mark-all-read-btn">Marcar tudo como lida</button>
+              <button class="btn btn-warning" type="button" id="clear-silence-btn">Reativar alertas silenciados</button>
+            </div>
+          </div>
+
+          <div id="notifications-list" class="list"></div>
+          <div id="notifications-empty" class="state-empty hidden">Sem alertas no momento.</div>
+
+          <article class="panel">
+            <h3>Lembretes da roca</h3>
+            <p class="form-help">Ex.: Levar adubo, ferramentas, vacinas, documentos.</p>
+            <form id="reminder-form" class="filters" novalidate>
+              <div class="field">
+                <label for="reminder-title">O que lembrar</label>
+                <input id="reminder-title" type="text" maxlength="90" placeholder="Levar sementes para talhao 3" required>
+              </div>
+              <div class="field">
+                <label for="reminder-date">Data</label>
+                <input id="reminder-date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="reminder-notes">Obs</label>
+                <input id="reminder-notes" type="text" maxlength="160" placeholder="Opcional">
+              </div>
+              <button class="btn btn-primary" type="submit">Adicionar lembrete</button>
+            </form>
+            <p id="reminder-form-error" class="form-error" role="alert"></p>
+            <div id="reminders-list" class="list"></div>
+            <div id="reminders-empty" class="state-empty hidden">Nenhum lembrete cadastrado.</div>
+          </article>
+        </section>
+
+        <section class="view" id="view-assistant" data-view="assistant">
+          <div class="view-header">
+            <div class="title-wrap">
+              <h2>Auxiliar inteligente</h2>
+              <p>Chat em modo livre para qualquer tema, com respostas praticas e busca web quando precisar.</p>
+            </div>
+            <div class="filters">
+              <button class="btn btn-secondary" type="button" id="assistant-clear-btn">Limpar conversa</button>
+            </div>
+          </div>
+
+          <article class="panel assistant-shell">
+            <div class="assistant-suggestions" id="assistant-suggestions">
+              <button class="btn btn-ghost btn-sm" type="button" data-action="assistant-prompt" data-prompt="Me explica energia solar de forma simples">Explicar tema</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-action="assistant-prompt" data-prompt="Me de um plano para aumentar renda em 30 dias">Plano de renda</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-action="assistant-prompt" data-prompt="2*(35+15) quanto da?">Calculo rapido</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-action="assistant-prompt" data-prompt="Pesquisar no Google sobre preco do milho hoje">Pesquisar web</button>
+            </div>
+            <div id="assistant-chat-log" class="chat-log" aria-live="polite"></div>
+            <div id="assistant-empty" class="state-empty hidden">Comece perguntando algo para o Auxiliar.</div>
+            <form id="assistant-form" class="assistant-form" novalidate>
+              <label class="visually-hidden" for="assistant-input">Mensagem para o auxiliar</label>
+              <input id="assistant-input" type="text" maxlength="300" placeholder="Pergunte qualquer coisa: estudo, negocios, tecnologia, ideias..." required>
+              <button class="btn btn-primary" type="submit">Enviar</button>
+            </form>
+          </article>
+        </section>
+
+        <section class="view" id="view-partners" data-view="partners">
+          <div class="view-header">
+            <div class="title-wrap">
+              <h2>Socios</h2>
+              <p>Cadastro simples: adicione o nome, informe valor e marque quando pagar.</p>
+            </div>
+          </div>
+
+          <article class="panel">
+            <h3>Novo socio</h3>
+            <form id="partner-form" class="filters" novalidate>
+              <div class="field">
+                <label for="partner-name">Nome</label>
+                <input id="partner-name" type="text" maxlength="80" placeholder="Nome do socio" required>
+              </div>
+              <button class="btn btn-primary" type="submit">Adicionar socio</button>
+            </form>
+            <p id="partner-form-error" class="form-error" role="alert"></p>
+          </article>
+
+          <article class="panel">
+            <h3>Resumo de pagamentos</h3>
+            <div id="partners-summary" class="list partners-summary-grid"></div>
+          </article>
+
+          <article class="panel">
+            <h3>Lista de socios</h3>
+            <div id="partners-list" class="list"></div>
+            <div id="partners-empty" class="state-empty hidden">Nenhum socio cadastrado ainda.</div>
+          </article>
+        </section>
+
+        <section class="view" id="view-reports" data-view="reports">
+          <div class="view-header">
+            <div class="title-wrap">
+              <h2>Relatorios e inteligencia</h2>
+              <p>Comparacao de periodos, rankings e tendencia.</p>
+            </div>
+            <div class="filters">
+              <div class="field">
+                <label for="report-from">De</label>
+                <input id="report-from" type="date">
+              </div>
+              <div class="field">
+                <label for="report-to">Ate</label>
+                <input id="report-to" type="date">
+              </div>
+              <button class="btn btn-secondary" type="button" id="report-apply">Aplicar</button>
+            </div>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <span class="label">Receitas no periodo</span>
+              <strong class="value" id="report-income">R$ 0,00</strong>
+            </article>
+            <article class="card">
+              <span class="label">Despesas no periodo</span>
+              <strong class="value" id="report-expense">R$ 0,00</strong>
+            </article>
+            <article class="card">
+              <span class="label">Lucro no periodo</span>
+              <strong class="value" id="report-profit">R$ 0,00</strong>
+            </article>
+            <article class="card">
+              <span class="label">Variacao vs periodo anterior</span>
+              <strong class="value" id="report-trend">0%</strong>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <h3>Receitas por categoria</h3>
+              <div id="report-income-category" class="list"></div>
+            </article>
+            <article class="panel">
+              <h3>Despesas por categoria</h3>
+              <div id="report-expense-category" class="list"></div>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <h3>Lucro por origem/fonte</h3>
+              <div id="report-profit-source" class="list"></div>
+            </article>
+            <article class="panel">
+              <h3>Insights praticos</h3>
+              <div id="report-insights" class="list"></div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <h3>Exportacao e importacao de dados</h3>
+            <div class="filters">
+              <button class="btn btn-secondary" type="button" id="export-json-btn">Exportar JSON</button>
+              <div class="field">
+                <label for="import-json-input">Importar JSON</label>
+                <input id="import-json-input" type="file" accept="application/json">
+              </div>
+              <div class="field">
+                <label for="import-replace-all">Modo</label>
+                <select id="import-replace-all">
+                  <option value="merge">Mesclar com dados atuais</option>
+                  <option value="replace">Substituir tudo</option>
+                </select>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" id="view-settings" data-view="settings">
+          <div class="view-header">
+            <div class="title-wrap">
+              <h2>Configuracoes</h2>
+              <p>Ajustes locais e carga de exemplo.</p>
+            </div>
+          </div>
+
+          <div class="config-grid">
+            <article class="config-card">
+              <h3>Regras</h3>
+              <div class="field">
+                <label for="cfg-recurring-days">Dias para avisar recorrencia</label>
+                <input id="cfg-recurring-days" type="number" min="1" max="30">
+              </div>
+              <div class="field">
+                <label for="cfg-pending-days">Dias para alerta de compra pendente</label>
+                <input id="cfg-pending-days" type="number" min="1" max="60">
+              </div>
+              <div class="field">
+                <label for="cfg-outlier-percent">Desvio de gasto acima da media (%)</label>
+                <input id="cfg-outlier-percent" type="number" min="5" max="100">
+              </div>
+              <div class="field">
+                <label for="cfg-suggestion-window">Janela de repeticao para sugestao (dias)</label>
+                <input id="cfg-suggestion-window" type="number" min="7" max="120">
+              </div>
+              <div class="form-row">
+                <label>
+                  <input id="cfg-auto-expense" type="checkbox"> Gerar despesa automatica ao marcar compra como comprada
+                </label>
+              </div>
+              <button class="btn btn-secondary" type="button" id="save-settings-btn">Salvar configuracoes</button>
+            </article>
+
+            <article class="config-card">
+              <h3>Dados</h3>
+              <p class="form-help">Use exemplos para testar rapidamente o fluxo completo do sistema.</p>
+              <button class="btn btn-primary" type="button" id="load-sample-btn">Carregar exemplo</button>
+              <button class="btn btn-danger" type="button" id="clear-data-btn">Limpar dados da fazenda</button>
+              <p class="form-help">A limpeza remove lancamentos, compras, estoque, socios e alertas, mas preserva usuario e sessao.</p>
+            </article>
+          </div>
+
+          <article class="panel">
+            <h3>Alertas silenciados</h3>
+            <div id="silenced-types" class="inline-tags"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal" id="entry-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title">
+      <div class="modal-head">
+        <h3 id="entry-modal-title">Novo lancamento</h3>
+        <button class="icon-btn" type="button" data-close-modal="entry-modal" aria-label="Fechar">
+          <svg class="icon"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <form id="entry-form">
+        <div class="modal-body">
+          <input type="hidden" id="entry-id">
+          <div class="modal-grid">
+            <div class="form-row">
+              <label for="entry-type">Tipo</label>
+              <select id="entry-type" required>
+                <option value="expense">Despesa</option>
+                <option value="income">Receita</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="entry-date">Data</label>
+              <input id="entry-date" type="date" required>
+            </div>
+            <div class="form-row">
+              <label for="entry-value">Valor</label>
+              <input id="entry-value" type="number" min="0" step="0.01" required>
+            </div>
+            <div class="form-row">
+              <label for="entry-category-input">Categoria</label>
+              <input id="entry-category-input" list="entry-category-options" maxlength="40" required>
+              <datalist id="entry-category-options"></datalist>
+            </div>
+            <div class="form-row">
+              <label for="entry-source">Centro de custo / origem</label>
+              <input id="entry-source" type="text" maxlength="80" required>
+            </div>
+            <div class="form-row">
+              <label for="entry-payment">Metodo de pagamento</label>
+              <select id="entry-payment" required>
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Pix">Pix</option>
+                <option value="Cartao">Cartao</option>
+                <option value="Boleto">Boleto</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>
+                <input id="entry-recurring" type="checkbox"> Recorrente
+              </label>
+            </div>
+            <div class="form-row">
+              <label for="entry-periodicity">Periodicidade</label>
+              <select id="entry-periodicity" disabled>
+                <option value="monthly">Mensal</option>
+                <option value="weekly">Semanal</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="entry-notes">Observacoes</label>
+            <textarea id="entry-notes" maxlength="280"></textarea>
+          </div>
+          <div class="form-row">
+            <label for="entry-tags">Tags (separadas por virgula)</label>
+            <input id="entry-tags" type="text" maxlength="160" placeholder="gado, milho, trator">
+          </div>
+          <p class="form-error" id="entry-form-error" role="alert"></p>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" type="button" data-close-modal="entry-modal">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="purchase-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="purchase-modal-title">
+      <div class="modal-head">
+        <h3 id="purchase-modal-title">Nova compra</h3>
+        <button class="icon-btn" type="button" data-close-modal="purchase-modal" aria-label="Fechar">
+          <svg class="icon"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <form id="purchase-form">
+        <div class="modal-body">
+          <input type="hidden" id="purchase-id">
+          <div class="modal-grid">
+            <div class="form-row">
+              <label for="purchase-name">Nome do item</label>
+              <input id="purchase-name" type="text" maxlength="80" required>
+            </div>
+            <div class="form-row">
+              <label for="purchase-quantity">Quantidade</label>
+              <input id="purchase-quantity" type="number" min="0" step="0.01" required>
+            </div>
+            <div class="form-row">
+              <label for="purchase-unit">Unidade</label>
+              <input id="purchase-unit" type="text" maxlength="20" placeholder="kg, litro, saco" required>
+            </div>
+            <div class="form-row">
+              <label for="purchase-priority">Prioridade</label>
+              <select id="purchase-priority" required>
+                <option value="alta">Alta</option>
+                <option value="media">Media</option>
+                <option value="baixa">Baixa</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="purchase-category">Categoria</label>
+              <input id="purchase-category" type="text" maxlength="40" required>
+            </div>
+            <div class="form-row">
+              <label for="purchase-estimated-cost">Custo estimado</label>
+              <input id="purchase-estimated-cost" type="number" min="0" step="0.01">
+            </div>
+            <div class="form-row">
+              <label for="purchase-supplier">Fornecedor</label>
+              <input id="purchase-supplier" type="text" maxlength="80">
+            </div>
+            <div class="form-row">
+              <label for="purchase-desired-date">Data desejada</label>
+              <input id="purchase-desired-date" type="date">
+            </div>
+            <div class="form-row">
+              <label>
+                <input id="purchase-create-expense" type="checkbox"> Gerar despesa ao marcar como comprada
+              </label>
+            </div>
+          </div>
+          <p class="form-error" id="purchase-form-error" role="alert"></p>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" type="button" data-close-modal="purchase-modal">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="stock-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="stock-modal-title">
+      <div class="modal-head">
+        <h3 id="stock-modal-title">Novo item de estoque</h3>
+        <button class="icon-btn" type="button" data-close-modal="stock-modal" aria-label="Fechar">
+          <svg class="icon"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <form id="stock-form">
+        <div class="modal-body">
+          <input type="hidden" id="stock-id">
+          <div class="modal-grid">
+            <div class="form-row">
+              <label for="stock-name">Nome</label>
+              <input id="stock-name" type="text" maxlength="80" required>
+            </div>
+            <div class="form-row">
+              <label for="stock-quantity">Quantidade atual</label>
+              <input id="stock-quantity" type="number" min="0" step="0.01" required>
+            </div>
+            <div class="form-row">
+              <label for="stock-unit">Unidade</label>
+              <input id="stock-unit" type="text" maxlength="20" required>
+            </div>
+            <div class="form-row">
+              <label for="stock-min">Minimo</label>
+              <input id="stock-min" type="number" min="0" step="0.01" required>
+            </div>
+            <div class="form-row">
+              <label for="stock-avg-cost">Custo medio (opcional)</label>
+              <input id="stock-avg-cost" type="number" min="0" step="0.01">
+            </div>
+            <div class="form-row">
+              <label for="stock-location">Localizacao</label>
+              <input id="stock-location" type="text" maxlength="80" placeholder="Deposito, galpao">
+            </div>
+          </div>
+          <p class="form-error" id="stock-form-error" role="alert"></p>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" type="button" data-close-modal="stock-modal">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-wrap" class="toast-wrap" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="modal" id="tutorial-modal" aria-hidden="true">
+    <div class="modal-card tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+      <div class="modal-head">
+        <h3 id="tutorial-title">Tutorial rapido</h3>
+        <button class="icon-btn" type="button" data-close-modal="tutorial-modal" aria-label="Fechar tutorial">
+          <svg class="icon"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="tutorial-progress" class="form-help"></p>
+        <h4 id="tutorial-step-title"></h4>
+        <p id="tutorial-step-text"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" id="tutorial-prev-btn" data-action="tutorial-prev">Anterior</button>
+        <button class="btn btn-primary" type="button" id="tutorial-next-btn" data-action="tutorial-next">Proximo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/utils.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

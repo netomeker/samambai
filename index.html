@@ -1,0 +1,69 @@
+﻿<!--
+README RAPIDO
+1) Abra este arquivo (index.html) no navegador.
+2) O acesso e por codigo unico: Samambaia10.
+3) Apos login, a sessao fica em sessionStorage e os dados da fazenda ficam em localStorage.
+4) Em app.html voce gerencia lancamentos, compras, estoque, alertas e relatorios.
+5) Em Configuracoes existe o botao "Carregar exemplo" para popular dados de teste.
+6) Todo o projeto funciona offline, sem backend e sem bibliotecas externas.
+7) A area "LOGO DA FAZENDA" e um placeholder para sua imagem final.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samambaia | Login</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell" aria-labelledby="auth-title">
+    <aside class="auth-brand" aria-label="Resumo da plataforma">
+      <div class="farm-logo-slot" aria-label="Espaco da logo da fazenda">
+        LOGO DA FAZENDA
+      </div>
+      <p class="farm-logo-note">Quando voce enviar a logo, eu coloco aqui.</p>
+      <div>
+        <h1 id="auth-title">Samambaia<br>Gestao da Fazenda</h1>
+        <p>Controle financeiro, compras, estoque e alertas em um painel unico e offline.</p>
+      </div>
+      <section class="brand-kpis" aria-label="Funcionalidades principais">
+        <article>
+          <span>Financeiro</span>
+          <strong>Receitas e despesas</strong>
+        </article>
+        <article>
+          <span>Operacao</span>
+          <strong>Compras e estoque</strong>
+        </article>
+        <article>
+          <span>Decisao</span>
+          <strong>KPIs e relatorios</strong>
+        </article>
+      </section>
+    </aside>
+
+    <section class="auth-panel" aria-live="polite">
+      <div id="login-box" aria-labelledby="login-title">
+        <h2 id="login-title">Entrar</h2>
+        <p class="subtitle">Acesse somente com o codigo da fazenda.</p>
+        <form id="login-form" class="form-grid" novalidate>
+          <div class="form-row">
+            <label for="access-code">Codigo de acesso</label>
+            <input id="access-code" name="accessCode" type="password" autocomplete="one-time-code" maxlength="80" required>
+          </div>
+          <p class="form-help">Codigo padrao: Samambaia10</p>
+          <p id="login-error" class="form-error" role="alert"></p>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Entrar</button>
+            <button class="btn btn-secondary" type="button" id="use-default-code">Usar codigo padrao</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/utils.js" defer></script>
+  <script src="assets/auth.js" defer></script>
+</body>
+</html>

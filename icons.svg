@@ -1,0 +1,28 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="icon-expense" viewBox="0 0 24 24">
+    <path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M7 9h10M7 12h7M7 15h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="icon-income" viewBox="0 0 24 24">
+    <path d="M12 3v18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="m6 9 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-stock" viewBox="0 0 24 24">
+    <path d="M4 8h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M8 8V5h8v3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M9 12h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="icon-purchase" viewBox="0 0 24 24">
+    <circle cx="9" cy="19" r="1.5" fill="currentColor"/>
+    <circle cx="17" cy="19" r="1.5" fill="currentColor"/>
+    <path d="M4 5h2l2 10h10l2-7H8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-report" viewBox="0 0 24 24">
+    <path d="M5 4h14v16H5z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M8 15h2M12 12h2M16 9h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="icon-alert" viewBox="0 0 24 24">
+    <path d="M12 4 21 20H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M12 9v4M12 16h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+</svg>
